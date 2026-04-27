@@ -1,0 +1,21 @@
+{
+  "name": "portfolyo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Amir Sheikh personal portfolio with Docker, CI/CD, security gates, and deployment assets.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs src 4321",
+    "lint": "node scripts/lint.mjs",
+    "secret-scan": "node scripts/secret-scan.mjs",
+    "link-check": "node scripts/link-check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "preview": "node scripts/serve.mjs dist 8080",
+    "ci": "npm run lint && npm run secret-scan && npm test && npm run build && npm run link-check"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
